@@ -232,14 +232,24 @@ model says; a fixed pattern check holds it for a person, and the prompt now name
 | Helpline check | Weekly with the self-test; an alert if it does not answer with a page; a person checks monthly | Blueprint |
 | Load tests | Script and staging instructions written; **not run**. The staging copy trusts `X-Test-Client-IP` only when `ENVIRONMENT=staging`. | The free plan's daily request allowance is shared by every Worker on the account; a 10-minute normal-peak run alone is about 80,000 requests. Run after moving to Workers Paid. |
 | Moderator guide | Written as a one-page draft. Its crisis section awaits approval with the support message. | Blueprint |
-| Not built | Serving the wall from cache when the database fails (needs the custom domain); the "more than half of the last 50 posts held" breaker | Both need M7 part 2 or real traffic |
+| Not built | Serving the wall from cache when the database fails | Needs the edge cache, switched on with the paid plan |
 
 ### Still blocking launch (M7)
 
 - Legal advice on the privacy checklist (legal basis, impact assessment, EU representative, DSA duties, minimum age).
 - The support message and the moderator guide's crisis section approved by someone with crisis-line experience.
 - A custom domain, edge caching and the Workers Paid plan, then the load tests.
-- An accessibility check at WCAG 2.2 AA and a second person running the project from the README.
+- A screen-reader pass by a person, and a second person running the project from the README.
+
+## 16 December 2026: Milestone 7 (part 2, no purchase)
+
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Held-posts breaker | **Not built**, and the note of 19 November that listed it as pending was wrong | Revision 2.2, change 9 removed it |
+| Local development | `npm run dev` now uses a `local` environment with no Workers AI binding and no Access, and the README steps were re-run on a clean copy | Since M5 the AI binding made `wrangler dev` ask for a Cloudflare login, so the README's "no account needed" was false |
+| Edge cache | Workers Cache now works on workers.dev too, so it no longer waits for a domain. It stays **off** until the paid plan | Cloudflare docs (Workers Cache, Pricing, read 16 December 2026): once on, every request, including static files and cache hits, is billed as a Worker request |
+| Accessibility | Automated check (axe-core, WCAG 2.0 to 2.2 A and AA plus best practice) on 12 page states, light and dark, at 320 and 1280 px: no violations. Keyboard check: every stop has a visible focus indicator; the skip link is first. Fixed: radio buttons and checkboxes were 20 px (now 24, WCAG 2.5.8); form errors now mark the field (`aria-invalid`) and point to the message; "Skip to the requests" read wrongly on non-wall pages (now "Skip to main content") | An automated check finds only part of the problems; a screen-reader pass by a person is still needed before launch |
+| Review briefs | `docs/briefs/crisis-wording-review.md` and `docs/briefs/legal-review.md`, ready to send | So the two outside approvals that block launch can start |
 
 ## Proposed, awaiting the maintainer's decision
 

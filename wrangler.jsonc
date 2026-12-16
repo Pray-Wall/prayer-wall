@@ -43,5 +43,29 @@
       "database_id": "9bb66ac1-5483-4f4e-8e40-dd3a98fbb501",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  // `npm run dev`: works with no Cloudflare account. It has no Workers AI binding (so every request
+  // is held as "classifier failed") and no Cloudflare Access (so DEV_MODERATOR in .dev.vars signs
+  // you in to /mod on localhost). Vars and bindings are not inherited by environments, hence the repeat.
+  "env": {
+    "local": {
+      "vars": {
+        "GIT_SHA": "dev",
+        "REPO_URL": "https://github.com/Pray-Wall/prayer-wall",
+        "MODE": "review_all",
+        "CONTACT_EMAIL": "contact@example.org",
+        "CLASSIFIER_MODELS": "",
+        "CLASSIFIER_THRESHOLD": "0.9",
+        "CLASSIFIER_STRICT_THRESHOLD": "0.97"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "prayer-wall",
+          "database_id": "9bb66ac1-5483-4f4e-8e40-dd3a98fbb501",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
 }

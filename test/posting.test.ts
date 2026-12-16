@@ -133,7 +133,7 @@ describe("a refused post", () => {
     expect(html).toContain("Please change one thing");
     expect(html).toContain(reason);
     // Nothing the author typed is lost.
-    expect(html).toContain(`dir="auto" aria-describedby="body-help" data-count="true">${body}</textarea>`);
+    expect(html).toContain(`aria-describedby="form-error body-help" aria-invalid="true">${body}</textarea>`);
     expect(html).toContain('value="Grâce"');
     expect(html).toMatch(/<input type="radio" name="kind" value="other" checked=""/);
     expect(await stored()).toEqual([]);

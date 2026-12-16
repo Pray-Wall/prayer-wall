@@ -8,7 +8,7 @@
     "description": "Short description for search engines and link previews. Never contains request text."
   },
   "skip_to_requests": {
-    "message": "Skip to the requests",
+    "message": "Skip to main content",
     "description": "Hidden link for keyboard and screen-reader users that jumps past the header."
   },
   "tabs_label": {

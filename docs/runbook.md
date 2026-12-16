@@ -185,6 +185,30 @@ account. Run them after moving to the Workers Paid plan.
 
 Record results in `docs/decisions.md`.
 
+## Move to a custom domain
+
+Nothing in the code depends on the address. When a domain has been bought on Cloudflare:
+
+1. In `wrangler.jsonc`, add `"routes": [{ "pattern": "example.org", "custom_domain": true }]`
+   (and the same for `www.` if wanted). Merge; the deploy attaches the domain.
+2. **Turnstile:** add the domain to the widget's hostnames (Turnstile → the widget → Hostnames).
+3. **Access:** add an application for `example.org/mod` with the same policy, then put its
+   audience tag in `ACCESS_AUD`. Keep the workers.dev one until the new one is checked.
+4. Check `/en`, posting, "I prayed", `/mod` and `/healthz` on the new address.
+5. Set `"workers_dev": false` so only the domain serves the site, and update the links in
+   `docs/briefs/` and anywhere else the old address is written.
+6. A second domain (for example the `.com`) forwards to the main one with a Cloudflare redirect
+   rule on that domain; the Worker needs no change.
+
+## Edge caching (Workers Cache)
+
+Wall pages already send `Cloudflare-CDN-Cache-Control: max-age=45`. Workers Cache, which honours
+it, is switched on with `"cache": { "enabled": true }` in `wrangler.jsonc` and works on workers.dev
+too. It is **off** on purpose: once on, every request, including style.css and wall.js, counts as a
+billed Worker request, and cache hits still count. On the Free plan that spends the daily allowance
+faster for little gain at today's traffic. Switch it on with the move to Workers Paid, then check
+that a second load of `/en` within 45 seconds does not reach the database.
+
 ## Pause posting
 
 Set `MODE` to `closed` in `wrangler.jsonc` and merge. Reading stays available. Set it back to `review_all` to reopen.

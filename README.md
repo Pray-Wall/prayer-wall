@@ -35,7 +35,8 @@ npm run dev
 ```
 
 `npm run dev` serves the site at `http://localhost:8787` with a local database holding 40 invented
-sample requests in English. No Cloudflare account is needed.
+sample requests in English. No Cloudflare account is needed. Locally there is no classifier, so
+every new request waits in the queue; `/mod` signs you in as the `DEV_MODERATOR` in `.dev.vars`.
 
 ## How it is built
 
