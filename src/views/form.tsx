@@ -19,12 +19,17 @@ type Props = {
   revise?: string;
 };
 
+// Which field an error is about, so the field can say it is invalid and point to the message.
+const BODY_ERRORS = new Set(["empty", "too_long", "link", "email", "phone", "handle"]);
+const NAME_ERRORS = new Set(["name_long", "name_contact"]);
+const describe = (own: string, invalid: boolean) => (invalid ? `form-error ${own}` : own);
+
 export const PostForm: FC<Props> = ({ lang, t, values, country, error, siteKey, crisis, revise }) => (
   <>
     <h1>{t("ask_for_prayer")}</h1>
     {crisis ? <SupportPanel t={t} /> : null}
     {error ? (
-      <div class="notice error" role="alert">
+      <div class="notice error" role="alert" id="form-error">
         <strong>{t("err_title")}</strong>
         <p>{t(`err_${error}`)}</p>
       </div>
@@ -56,14 +61,16 @@ export const PostForm: FC<Props> = ({ lang, t, values, country, error, siteKey, 
       </fieldset>
       <div>
         <label for="name">{t("form_name")}</label>
-        <input id="name" name="name" value={values.name} maxlength={MAX_NAME} autocomplete="off" aria-describedby="name-help" />
+        <input id="name" name="name" value={values.name} maxlength={MAX_NAME} autocomplete="off"
+          aria-describedby={describe("name-help", NAME_ERRORS.has(error ?? ""))} aria-invalid={NAME_ERRORS.has(error ?? "") ? "true" : undefined} />
         <p class="help" id="name-help">
           {t("form_name_help")}
         </p>
       </div>
       <div>
         <label for="body">{t("form_body")}</label>
-        <textarea id="body" name="body" rows={6} maxlength={MAX_BODY} required dir="auto" aria-describedby="body-help" data-count>
+        <textarea id="body" name="body" rows={6} maxlength={MAX_BODY} required dir="auto" data-count
+          aria-describedby={describe("body-help", BODY_ERRORS.has(error ?? ""))} aria-invalid={BODY_ERRORS.has(error ?? "") ? "true" : undefined}>
           {values.body}
         </textarea>
         <p class="help" id="body-help">

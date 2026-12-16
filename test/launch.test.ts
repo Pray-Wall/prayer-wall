@@ -108,3 +108,19 @@ describe("the weekly helpline check", () => {
     expect(await run(async () => { throw new Error("dns"); })).toEqual({ ok: false, alerts: ["helpline"] });
   });
 });
+
+describe("accessibility of the form", () => {
+  it("marks the field an error is about and points it to the message", async () => {
+    const { html } = await postRequest(testApp(), { body: "call me on 0812 3456 7890" });
+    expect(html).toContain('<div class="notice error" role="alert" id="form-error">');
+    expect(html).toMatch(/<textarea[^>]*aria-describedby="form-error body-help"[^>]*aria-invalid="true"/);
+    expect(html).toMatch(/<input id="name"[^>]*aria-describedby="name-help"/);
+  });
+
+  it("leaves the fields alone for an error that is not about them", async () => {
+    const app = testApp();
+    app.state.bot = "fail";
+    const { html } = await postRequest(app);
+    expect(html).not.toContain("aria-invalid");
+  });
+});

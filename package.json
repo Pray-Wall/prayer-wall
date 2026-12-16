@@ -9,13 +9,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --env local",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deploy": "wrangler deploy",
     "seed:make": "node scripts/make-seed.mjs",
-    "db:migrate:local": "wrangler d1 migrations apply prayer-wall --local",
-    "db:seed:local": "wrangler d1 execute prayer-wall --local --file seed/seed.sql"
+    "db:migrate:local": "wrangler d1 migrations apply prayer-wall --local --env local",
+    "db:seed:local": "wrangler d1 execute prayer-wall --local --env local --file seed/seed.sql"
   },
   "dependencies": {
     "hono": "^4.13.18"
